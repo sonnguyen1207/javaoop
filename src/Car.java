@@ -1,7 +1,7 @@
 public class Car {
     // Attributes
-    public String brand;
-    public int gasLevel = 0;
+    private String brand;
+    private int gasLevel = 0;
     private int speed = 0;
     private boolean engineRunning = false;
     private int tyreCount;  
@@ -11,20 +11,18 @@ public class Car {
     //Constriuctors
     public Car()
     {
-        this.brand = "No brand";
-        this.gasLevel = 0;
-        this.speed = 0;
-        this.engineRunning = false;
-        Car.carCount++;
+        this("No brand", 0, 4);
     }
 
     public Car(String brand, int gasLevel, int tyreCount)
     {
         this.brand = brand;
         this.gasLevel = gasLevel;
+        this.tyreCount = tyreCount;
+
         this.speed = 0;
         this.engineRunning = false;
-        this.tyreCount = tyreCount;
+        
         Car.totalTyreCount += tyreCount;
         Car.carCount++;
     }
@@ -33,13 +31,46 @@ public class Car {
     {
         return Car.carCount;
     }
-
+    // getter and setter for total type count - no negative
     public static int getTotalTyreCount()
     {
         return Car.totalTyreCount;
     }
+    public void setTotalTypeCount(int totalTypeCount){
+        if(totalTypeCount<0){
+            Car.totalTypeCount = 0;
+        }else{
+            Car.totalTypeCount = totalTypeCount;
+        }
+    }
 
     // Functions = Methods
+    public String getBrand()
+    {
+        return this.brand;
+    }
+    public void setBrand(String brand)
+    {
+        this.brand = brand;
+    }
+    // getter and setter for gas lever - no negative
+    public int getGasLevel()
+    {
+        return this.gasLevel;
+    }
+
+    public void setGasLevel(int gasLevel)
+    {
+        if (gasLevel < 0)
+        {
+            this.gasLevel = 0;
+        }
+        else
+        {
+            this.gasLevel = gasLevel;
+        }
+    }
+
     public String retHelloMessage(String name)
     {
         return "Hello " + name + ", welcome to your car: " + brand + ", " + gasLevel + "% full.";
